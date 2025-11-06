@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alta de producto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    form {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <form id="product-form">
+    <label for="sku">SKU:</label>
+    <input type="text" id="sku" name="sku" required>
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required>
+    <label for="categoria">Categoría:</label>
+    <select id="categoria" name="categoria" required>
+      <option value="">Seleccione una categoría</option>
+      <option value="categoria1">Categoría 1</option>
+      <option value="categoria2">Categoría 2</option>
+    </select>
+    <button type="submit">Guardar</button> <a href="listado-productos.html" class="boton">Guardar</a>
+  </form>
+  <script>
+    const form = document.getElementById('product-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sku = document.getElementById('sku').value;
+      const nombre = document.getElementById('nombre').value;
+      const categoria = document.getElementById('categoria').value;
+      console.log(`SKU: ${sku}, Nombre: ${nombre}, Categoría: ${categoria}`);
+    });
+  </script>
+</body>
+</html>

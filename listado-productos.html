@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Listado de productos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <table id="alta_producto.html">
+    <div id="product-list"></div>
+
+<script>
+  const productList = document.getElementById('product-list');
+  const productos = JSON.parse(localStorage.getItem('productos')) || [];
+  productos.forEach((producto) => {
+    const productHTML = `
+      <div>
+        <p>SKU: ${producto.sku}</p>
+        <p>Nombre: ${producto.nombre}</p>
+      </div>
+    `;
+    productList.innerHTML += productHTML;
+  });
+</script>
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>SKU123</td>
+        <td>Producto 1</td>
+        <td>Categoría 1</td>
+      </tr>
+      <tr>
+        <td>SKU456</td>
+        <td>Producto 2</td>
+        <td>Categoría 2</td>
+      </tr>
+    </tbody>
+  </table>
+  </script>
+</body>
+</html>
